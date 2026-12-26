@@ -1,0 +1,41 @@
+
+name: CineEditor Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build CineEditor
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build CineEditor
+        run: npm run build
+
+      - name: Upload website build
+        uses: actions/upload-artifact@v4
+        with:
+          name: CineEditor-Web-Build
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
