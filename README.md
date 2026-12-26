@@ -1,0 +1,2 @@
+# CineCut
+A video editor
